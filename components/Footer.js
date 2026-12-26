@@ -153,6 +153,7 @@ export default function Footer() {
 
       <div className="footer-bottom container">
         <span>© {new Date().getFullYear()}{' '}{t("Sparrow Travels. All rights reserved.")}</span>
+        <Link href="/privacy" className="footer-privacy-link">{t("Privacy & Terms")}</Link>
         <span>{t("Made with ❤️ for Sri Lanka Tourism")}</span>
       </div>
     </footer>
