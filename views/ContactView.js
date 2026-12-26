@@ -105,7 +105,7 @@ export default function ContactView({ lang = 'en' }) {
             </a>
 
             <a
-              href="mailto:sparrowtravel.kili@gmail.com"
+              href="mailto:sparrowtravels.kili@gmail.com"
               className="card"
               style={{ padding: '1.75rem', textAlign: 'center', textDecoration: 'none', display: 'block' }}
             >
@@ -128,7 +128,7 @@ export default function ContactView({ lang = 'en' }) {
               <h4>{t("Email")}</h4>
               <p style={{ fontSize: '.85rem', marginBottom: '.5rem' }}>{t("Send us a message")}</p>
               <span style={{ fontSize: '.82rem', fontWeight: 600, color: 'var(--primary)', overflowWrap: 'anywhere' }}>
-                sparrowtravel.kili<wbr />@gmail.com
+                sparrowtravels.kili<wbr />@gmail.com
               </span>
             </a>
           </div>
@@ -176,13 +176,13 @@ export default function ContactView({ lang = 'en' }) {
                     <p>0754013974</p>
                   </div>
                 </a>
-                <a href="mailto:sparrowtravel.kili@gmail.com" className="contact-info-card">
+                <a href="mailto:sparrowtravels.kili@gmail.com" className="contact-info-card">
                   <div className="contact-info-icon">
                     <i className="fa-solid fa-envelope"></i>
                   </div>
                   <div className="contact-info-text">
                     <h4>{t("Email")}</h4>
-                    <p>sparrowtravel.kili@gmail.com</p>
+                    <p>sparrowtravels.kili@gmail.com</p>
                   </div>
                 </a>
                 <a href="https://www.facebook.com/profile.php?id=61577481892059&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="contact-info-card">

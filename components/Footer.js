@@ -53,7 +53,7 @@ export default function Footer() {
             <a href="tel:+94754013974" className="social-btn" aria-label={t("Phone")}>
               <i className="fa-solid fa-phone"></i>
             </a>
-            <a href="mailto:sparrowtravel.kili@gmail.com" className="social-btn" aria-label={t("Email")}>
+            <a href="mailto:sparrowtravels.kili@gmail.com" className="social-btn" aria-label={t("Email")}>
               <i className="fa-solid fa-envelope"></i>
             </a>
           </div>
@@ -142,7 +142,7 @@ export default function Footer() {
             <div className="footer-col-content-inner">
               <p><a href="tel:+94754013974" className="footer-location-link">📞 0754013974</a></p>
               <p style={{ marginTop: '.5rem' }}><a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="footer-location-link">{t("📱 WhatsApp: 0754013974 (24/7)")}</a></p>
-              <p style={{ marginTop: '.5rem' }}><a href="mailto:sparrowtravel.kili@gmail.com" className="footer-location-link">📧 sparrowtravel.kili@gmail.com</a></p>
+              <p style={{ marginTop: '.5rem' }}><a href="mailto:sparrowtravels.kili@gmail.com" className="footer-location-link">📧 sparrowtravels.kili@gmail.com</a></p>
               <p style={{ marginTop: '.5rem' }}>
                 <a href="https://maps.app.goo.gl/t8DpiuYnVThozSy17" target="_blank" rel="noopener noreferrer" className="footer-location-link">
                   {t("📍 Kilinochchi & Northern Province, Sri Lanka (View Map)")}
