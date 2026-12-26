@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useT } from '@/lib/i18n/client';
 import { LANGUAGES, localizePath } from '@/lib/i18n/languages';
 
-export default function LanguageSwitcher({ className = '', onNavigate }) {
+export default function LanguageSwitcher({ onNavigate }) {
   const { t, lang, path } = useT();
 
   // The page frame is shared by all languages, so set the page language here
@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ className = '', onNavigate }) {
   }, [lang]);
 
   return (
-    <div className={`lang-switch ${className}`} role="group" aria-label={t('Language')}>
+    <div className="lang-switch" role="group" aria-label={t('Language')}>
       {LANGUAGES.map(({ code, name }) => (
         <Link
           key={code}

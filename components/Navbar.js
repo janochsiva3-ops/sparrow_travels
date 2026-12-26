@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n/client';
 import { useState, useEffect } from 'react';
 import Link from '@/components/LocaleLink';
 import Image from 'next/image';
+import LanguageMenu from '@/components/LanguageMenu';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function Navbar() {
@@ -15,6 +16,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -29,7 +31,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar" lang={lang}>
+      <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isMobileOpen ? 'menu-open' : ''}`} id="navbar" lang={lang}>
         <div className="container nav-inner">
           <Link href="/" className="nav-logo" onClick={closeMenu}>
             <Image
@@ -39,7 +41,7 @@ export default function Navbar() {
               height={44}
               className="nav-logo-img"
             />
-            {t("Sparrow")}{' '}<span className="accent">{t("Travels")}</span>
+            <span>{t("Sparrow")}{' '}<span className="accent">{t("Travels")}</span></span>
           </Link>
 
           <ul className="nav-links">
@@ -80,7 +82,7 @@ export default function Navbar() {
             </li>
           </ul>
 
-          <LanguageSwitcher className="lang-switch-desktop" />
+          <LanguageMenu />
 
           <Link href="/booking" className={`btn btn-accent nav-cta ${isActive('/booking') ? 'active' : ''}`}>
             {t("Book a Trip")}

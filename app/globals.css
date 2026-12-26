@@ -86,21 +86,23 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .topbar-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.15); }
 
 /* NAVBAR */
-.navbar { position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h); background: rgba(8,27,56,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.10); transition: box-shadow var(--transition), background var(--transition); }
-.navbar.scrolled { background: rgba(8,27,56,1); box-shadow: var(--shadow-md); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.navbar { position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h); border-bottom: 1px solid transparent; background: linear-gradient(rgba(6,15,30,0.55), rgba(6,15,30,0)) border-box; transition: background-color var(--transition), border-color var(--transition); }
+/* See-through over the dark page tops, frosted glass once the page moves under it */
+.navbar.scrolled { background: rgba(8,27,56,0.74); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom-color: rgba(255,255,255,0.12); }
+.navbar.menu-open, body:not(:has(.hero, .page-hero)) .navbar { background: rgb(8,27,56); }
+.nav-inner { display: flex; align-items: center; gap: 1.25rem; height: 100%; }
 .nav-logo { display: flex; align-items: center; gap: 0.7rem; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 900; font-size: 1.35rem; color: var(--white); letter-spacing: -0.02em; }
 .nav-logo-img { height: 44px; width: auto; border-radius: 0; object-fit: contain; background: transparent; }
 .nav-logo .logo-icon { width: 42px; height: 42px; background: var(--grad-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; box-shadow: var(--shadow-blue); }
 .nav-logo span.accent { color: var(--accent); }
-.nav-links { display: flex; align-items: center; gap: 0; }
-.nav-links a { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 600; font-size: 0.88rem; color: rgba(255,255,255,0.75); padding: 0.55rem 1rem; border-radius: var(--radius-sm); transition: var(--transition); position: relative; }
+.nav-links { display: flex; align-items: center; gap: 0; margin-inline: auto; }
+.nav-links a { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 600; font-size: 0.92rem; color: rgba(255,255,255,0.9); padding: 0.55rem 1rem; border-radius: var(--radius-sm); transition: var(--transition); position: relative; }
 .nav-links a::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px; background: var(--accent); border-radius: 2px; transform: translateX(-50%); transition: width var(--transition); }
 .nav-links a:hover { color: var(--accent-lt); }
-.nav-links a:hover::after { width: calc(100% - 2rem); }
+.nav-links a:hover::after { width: calc(100% - 1.6rem); }
 .nav-links a.active { color: var(--accent-lt); }
-.nav-links a.active::after { width: calc(100% - 2rem); }
-.nav-cta { margin-left: 0.75rem; box-shadow: 0 4px 16px rgba(232,168,0,0.30); }
+.nav-links a.active::after { width: calc(100% - 1.6rem); }
+.btn.nav-cta { padding: 0.65rem 1.4rem; border-radius: 999px; white-space: nowrap; box-shadow: none; }
 .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; background: none; border: none; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; z-index: 1001; }
 .nav-hamburger span { display: block; width: 24px; height: 2px; background: rgba(255,255,255,0.85); border-radius: 2px; transition: var(--transition); transform-origin: center; }
 .nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--accent); }
@@ -1670,7 +1672,8 @@ p  { color: var(--text-muted); line-height: 1.7; }
   h1 span { font-size: inherit !important; line-height: inherit !important; }
   .hero-content h1 { font-size: clamp(1.75rem, 8vw, 2.2rem) !important; }
   .nav-logo { font-size: 1.25rem; gap: 0.5rem; }
-  .nav-logo span.accent { font-size: inherit !important; margin-left: -0.2rem; }
+  .nav-logo span { font-size: inherit !important; }
+  .navbar:lang(ta) .nav-logo { font-size: clamp(0.8rem, 4.2vw, 1.25rem); }
   .footer-brand .logo span { font-size: 1.25rem !important; }
   .hero-stat .num { font-size: 1.7rem !important; line-height: 1.1 !important; }
   .hero-stat .lbl { font-size: 0.8rem !important; line-height: 1.3 !important; display: block; }
@@ -1745,16 +1748,23 @@ p  { color: var(--text-muted); line-height: 1.7; }
 /* LANGUAGES */
 .lang-switch { display: flex; align-items: center; gap: 2px; }
 .lang-switch a { font-weight: 600; white-space: nowrap; border-radius: var(--radius-sm); }
-.nav-inner .lang-switch-desktop { margin-left: auto; }
-.lang-switch-desktop a { padding: 0.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.75); }
-.lang-switch-desktop a:hover, .lang-switch-desktop a.active { color: var(--accent-lt); }
+.lang-menu { position: relative; }
+.lang-menu button { display: flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.5rem; background: none; border: none; color: rgba(255,255,255,0.9); font-weight: 600; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+.lang-menu button:hover { color: var(--accent-lt); }
+.lang-menu .fa-chevron-down { font-size: 0.65rem; }
+.lang-menu .lang-switch { position: absolute; top: calc(100% + 8px); right: 0; flex-direction: column; align-items: stretch; min-width: 150px; padding: 6px; background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-xl); }
+.lang-menu .lang-switch a { padding: 0.6rem 0.8rem; font-size: 0.9rem; color: var(--text); }
+.lang-menu .lang-switch a:hover { background: var(--bg); }
+.lang-menu .lang-switch a.active { background: var(--bg2); color: var(--primary); }
 .mobile-menu .lang-switch { gap: 8px; margin-bottom: 0.5rem; }
 .mobile-menu .lang-switch a { flex: 1; justify-content: center; min-height: 44px; padding: 0.5rem; border: 1px solid var(--border); font-size: 0.9rem; }
 .mobile-menu .lang-switch a.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
 .nav-language { display: none; width: 44px; height: 44px; margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.85); font-size: 1.15rem; cursor: pointer; }
+.nav-logo { white-space: nowrap; }
 .nav-links a { white-space: nowrap; padding-inline: 0.8rem; }
-.navbar:is(:lang(ta), :lang(si)) .nav-inner { max-width: 1480px; }
-.navbar:is(:lang(ta), :lang(si)) .nav-links a { padding-inline: 0.45rem; font-size: 0.78rem; }
+.navbar:is(:lang(ta), :lang(si)) .nav-inner { width: min(100% - 2.5rem, 1440px); max-width: none; }
+.navbar .nav-cta { white-space: nowrap; }
+.navbar:is(:lang(ta), :lang(si)) .nav-links a { padding-inline: 0.5rem; font-size: 0.8rem; }
 
 /* Tamil and Sinhala words are longer and taller than English ones */
 :lang(ta) .btn, :lang(si) .btn { white-space: normal; text-align: center; justify-content: center; line-height: 1.4; }
@@ -1768,12 +1778,12 @@ main > :lang(ta), main > :lang(si) { overflow-wrap: anywhere; }
 
 /* The full menu needs a wide screen; smaller ones use the menu button */
 @media (max-width: 1240px) {
-  .nav-links, .nav-cta, .nav-inner .lang-switch-desktop { display: none; }
+  .nav-links, .nav-cta, .lang-menu { display: none; }
   .nav-hamburger { display: flex; }
-  .nav-language { display: block; }
+  .nav-language { display: block; margin-right: -0.75rem; }
 }
 @media (max-width: 1480px) {
-  .navbar:is(:lang(ta), :lang(si)) :is(.nav-links, .nav-cta, .lang-switch-desktop) { display: none; }
+  .navbar:is(:lang(ta), :lang(si)) :is(.nav-links, .nav-cta, .lang-menu) { display: none; }
   .navbar:is(:lang(ta), :lang(si)) .nav-hamburger { display: flex; }
   .navbar:is(:lang(ta), :lang(si)) .nav-language { display: block; }
 }
@@ -1809,7 +1819,7 @@ main > :lang(ta), main > :lang(si) { overflow-wrap: anywhere; }
 .gallery-dialog-buttons button { min-width: 52px; min-height: 44px; padding: 0 1rem; border: 1px solid rgba(255,255,255,0.35); border-radius: var(--radius-sm); background: none; color: var(--white); font-size: 1rem; cursor: pointer; }
 
 /* GALLERY EDITOR (only for Sparrow Travels) */
-.gallery-manager { padding-bottom: 140px; padding-top: calc(var(--topbar-h) + var(--nav-h) + 2.5rem); min-height: 80vh; }
+.section.gallery-manager { padding-block: calc(var(--topbar-h) + var(--nav-h) + 2rem) 140px !important; min-height: 80vh; }
 .gallery-manager h1 { margin-bottom: 1rem; font-size: 1.8rem; }
 .gallery-manager .container { max-width: 760px; }
 .gallery-manager input { font-size: 16px; }
