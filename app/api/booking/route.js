@@ -1,7 +1,7 @@
 // Emails every booking and contact request to Sparrow Travels through Resend.
 // Needs RESEND_API_KEY in the Vercel project settings.
 
-const RECIPIENT = process.env.BOOKING_EMAIL || 'sparrowtravels.kili@gmail.com';
+const RECIPIENT = process.env.BOOKING_EMAIL || 'sparrowtravel.kili@gmail.com';
 const SENDER = process.env.BOOKING_EMAIL_FROM || 'Sparrow Travels Website <onboarding@resend.dev>';
 
 const FIELDS = {
