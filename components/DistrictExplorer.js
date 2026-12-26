@@ -361,6 +361,7 @@ export default function DistrictExplorer() {
   const [currentProvince, setCurrentProvince] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModalDistrict, setActiveModalDistrict] = useState(null);
+  const [showAllOnPhone, setShowAllOnPhone] = useState(false);
 
   const provinces = [
     'all',
@@ -387,6 +388,9 @@ export default function DistrictExplorer() {
       d.places.some((p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
     return matchProv && matchQuery;
   });
+
+  // Phones show the first few districts until the visitor asks for more, searches or filters
+  const isCollapsed = !showAllOnPhone && currentProvince === 'all' && !searchQuery.trim();
 
   return (
     <section className="section section-alt" id="district-explorer">
@@ -427,7 +431,7 @@ export default function DistrictExplorer() {
         </div>
 
         {/* District Cards Grid */}
-        <div className="grid-3 mt-4" id="districtGrid">
+        <div className={`grid-3 mt-4 ${isCollapsed ? 'district-grid-collapsed' : ''}`} id="districtGrid">
           {filteredDistricts.length === 0 ? (
             <div
               style={{
@@ -474,6 +478,12 @@ export default function DistrictExplorer() {
             ))
           )}
         </div>
+
+        {isCollapsed && (
+          <button type="button" className="btn btn-outline btn-full district-show-all" onClick={() => setShowAllOnPhone(true)}>
+            Show All {SRI_LANKA_DISTRICTS.length} Districts
+          </button>
+        )}
       </div>
 
       {/* District Places Modal Overlay */}

@@ -268,7 +268,7 @@ export default function ToursPage() {
           <p style={{ color: 'rgba(255,255,255,.75)', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: '500px', marginInline: 'auto' }}>
             Tell us your travel dates and interests and we&apos;ll create a personalised Sri Lanka itinerary just for you.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div className="cta-btn-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/booking" className="btn btn-accent btn-lg"><i className="fa-solid fa-calendar-check"></i> Book Your Tour</Link>
             <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-outline-white btn-lg"><i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
             <a href="tel:+94754013974" className="btn btn-outline-white btn-lg"><i className="fa-solid fa-phone"></i> Call 0754013974</a>

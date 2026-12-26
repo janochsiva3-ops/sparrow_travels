@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="hero" id="home">
-        <div className="hero-bg" style={{ backgroundImage: "url('/images/hero.png')" }}></div>
+        <div className="hero-bg" style={{ backgroundImage: "url('/images/hero.webp')" }}></div>
         <div className="hero-overlay"></div>
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: '3rem' }}>

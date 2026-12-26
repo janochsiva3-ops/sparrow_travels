@@ -163,7 +163,7 @@ export default function AboutPage() {
           <p style={{ color: 'rgba(255,255,255,.75)', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: '500px', marginInline: 'auto' }}>
             Join 100+ satisfied travellers who have trusted Sparrow Travels for their Sri Lanka adventures.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div className="cta-btn-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/booking" className="btn btn-accent btn-lg">
               <i className="fa-solid fa-calendar-check"></i> Book Your Trip
             </Link>

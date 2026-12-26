@@ -1656,3 +1656,88 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .footer-brand p, .footer-col p { color: rgba(255,255,255,0.78); }
 .footer-col ul li a { color: rgba(255,255,255,0.78); }
 .footer-bottom { color: rgba(255,255,255,0.70); }
+
+.mobile-bar-label, .district-show-all { display: none; }
+
+/* ============================================================
+   PHONE LAYOUT IMPROVEMENTS
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Readable text; undo the blanket small "span" size where it broke headings and numbers */
+  p, li { font-size: 0.94rem !important; }
+  .section-sub, .hero-tagline { font-size: 0.94rem !important; line-height: 1.55 !important; }
+  .section-label { font-size: 0.75rem !important; }
+  h1 span { font-size: inherit !important; line-height: inherit !important; }
+  .hero-content h1 { font-size: clamp(1.75rem, 8vw, 2.2rem) !important; }
+  .nav-logo { font-size: 1.25rem; gap: 0.5rem; }
+  .nav-logo span.accent { font-size: inherit !important; margin-left: -0.2rem; }
+  .footer-brand .logo span { font-size: 1.25rem !important; }
+  .hero-stat .num { font-size: 1.7rem !important; line-height: 1.1 !important; }
+  .hero-stat .lbl { font-size: 0.8rem !important; line-height: 1.3 !important; display: block; }
+  .stat-num { font-size: 2rem !important; line-height: 1.1 !important; }
+  .stat-lbl { line-height: 1.35 !important; }
+  .badge, .province-badge { font-size: 0.7rem !important; white-space: nowrap; }
+  .hero-logo-tag { font-size: 0.78rem !important; }
+  .why-us-grid .feature-card p, #why-us .why-us-grid .feature-card p { font-size: 0.82rem !important; }
+  #why-us .why-us-grid .feature-card, .why-us-grid .feature-card { flex-basis: 175px !important; width: 175px !important; max-width: 175px !important; }
+
+  /* Shorter hero */
+  .hero-content h1 span { white-space: nowrap; }
+  .hero-logo-btns { display: none !important; } /* same buttons are in the bottom bar */
+  .hero-logo-img-wrapper img { max-height: 76px !important; }
+  .hero-logo-card p { margin-bottom: 0.75rem; }
+
+  /* Tour photos fill their frame, so nothing is cut off at the bottom */
+  .tour-img-wrap img, .dest-card img, .vehicle-img-wrap img { height: 100% !important; object-fit: cover !important; }
+
+  /* Quick booking: hidden steps take no space, so there is no blank gap */
+  .mobile-step-field:not(.visible) { display: none !important; }
+  .quick-booking-card .form-row:not(:has(.visible)) { display: none !important; }
+  .mobile-step-field { scroll-margin-block: 80px; }
+  .form-row > .mobile-step-field.visible { margin-bottom: 0 !important; }
+
+  /* Even spacing between form fields and buttons */
+  form > .form-group { margin-bottom: 12px !important; }
+  .form-group label { font-size: 0.8rem !important; }
+  .district-search-bar input { font-size: 16px !important; }
+
+  /* Contact page: four compact cards, two per row */
+  .contact-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+  .contact-quick-grid .card { padding: 1rem 0.6rem !important; }
+  .contact-quick-grid .card > div { width: 44px !important; height: 44px !important; font-size: 1.3rem !important; margin-bottom: 0.6rem !important; }
+  .contact-quick-grid .card p { font-size: 0.82rem !important; margin-bottom: 0.25rem !important; }
+  .contact-quick-grid .card span { font-size: 0.82rem !important; }
+
+  /* Tours page: swipeable province filters, first districts only */
+  .province-filter-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-block: 4px; }
+  .province-filter-tabs::-webkit-scrollbar { display: none; }
+  .province-tab-btn { flex-shrink: 0; min-height: 42px; }
+  .district-grid-collapsed .district-card:nth-child(n+7) { display: none; }
+  .district-show-all { display: flex; margin-top: 1rem; }
+
+  /* Easier-to-tap review dots */
+  .slider-dots { gap: 0; }
+  .dot, .dot.active { width: 36px; height: 36px; padding: 14px; background-clip: content-box; box-shadow: none; transform: none; }
+
+  /* Footer: no blank space under closed headings, larger links */
+  .footer-col h5.footer-heading { margin-bottom: 0; min-height: 44px; }
+  .footer-col .footer-col-content { visibility: hidden; }
+  .footer-col.open .footer-col-content { visibility: visible; }
+  .footer-col ul li { margin-bottom: 0; }
+  .footer-col ul li a { display: flex; align-items: center; min-height: 44px; font-size: 0.94rem; }
+  .footer-location-link { min-height: 40px; }
+  .footer-col-content-inner p { margin-top: 0 !important; }
+  .footer-bottom { margin-top: 1rem; }
+
+  /* Call and WhatsApp bar along the bottom, so buttons never cover the page */
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); background: #0f2952; }
+  main { background: var(--white); }
+  .floating-actions-wrap { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(6,15,30,0.12); z-index: 900; }
+  .floating-btn { flex: 1; width: auto; height: 48px; border-radius: var(--radius-sm); animation: none; box-shadow: none; }
+  .floating-btn:hover { transform: none; box-shadow: none; }
+  .floating-btn .mobile-bar-label { display: inline; font-size: 0.95rem !important; }
+  .floating-btn-wa { background: #0f7a4f; }
+  html { scroll-padding-bottom: 80px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .contact-info-text { min-width: 0; overflow-wrap: anywhere; }
+}

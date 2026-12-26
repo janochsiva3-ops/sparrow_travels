@@ -25,7 +25,7 @@ export default function ContactPage() {
       <section className="section">
         <div className="container">
           {/* Quick Contact Cards */}
-          <div className="grid-4 mb-4">
+          <div className="grid-4 mb-4 contact-quick-grid">
             <a
               href="https://wa.me/94754013974"
               target="_blank"
@@ -131,8 +131,8 @@ export default function ContactPage() {
               </div>
               <h4>Email</h4>
               <p style={{ fontSize: '.85rem', marginBottom: '.5rem' }}>Send us a message</p>
-              <span style={{ fontSize: '.82rem', fontWeight: 600, color: 'var(--primary)', wordBreak: 'break-all' }}>
-                sparrowtravels.kili@gmail.com
+              <span style={{ fontSize: '.82rem', fontWeight: 600, color: 'var(--primary)', overflowWrap: 'anywhere' }}>
+                sparrowtravels.kili<wbr />@gmail.com
               </span>
             </a>
           </div>

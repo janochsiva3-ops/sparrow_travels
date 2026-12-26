@@ -161,7 +161,7 @@ export default function VehiclesPage() {
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: '500px', marginInline: 'auto' }}>
             Chat with us on WhatsApp or call 0754013974 anytime. We&apos;ll assist you with custom pricing and route options.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div className="cta-btn-group" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg">
               <i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp
             </a>
