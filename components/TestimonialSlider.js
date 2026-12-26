@@ -6,7 +6,7 @@ const TESTIMONIALS = [
   {
     stars: '★★★★★',
     text: `"Very friendly and good driving. Affordable price recharge to jaffna. Vehicles very comfortable."`,
-    avatar: 'SF',
+    avatar: 'JT',
     avatarBg: '#4285F4',
     name: 'Jeyakarthik Thangavel',
     role: 'Google Reviewer • 5.0 ★★★★★',
@@ -14,7 +14,7 @@ const TESTIMONIALS = [
   {
     stars: '★★★★★',
     text: `"Excellent service, clean vehicle, polite driver. Safe and comfortable trip. I recommend Sparrow Travels to everyone."`,
-    avatar: 'DM',
+    avatar: 'SP',
     avatarBg: '#34A853',
     name: 'Sivanesan Pavalan',
     role: 'Google Reviewer • 5.0 ★★★★★',
@@ -22,7 +22,7 @@ const TESTIMONIALS = [
   {
     stars: '★★★★★',
     text: `"Very good quality vehicle. Clean and easy to travel anywhere sparrow travels."`,
-    avatar: 'AR',
+    avatar: 'KR',
     avatarBg: '#EA4335',
     name: 'Kps Rajeevan',
     role: 'Google Reviewer • 5.0 ★★★★★',

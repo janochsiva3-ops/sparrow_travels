@@ -1,7 +1,7 @@
 export default function FloatingActions() {
   return (
     <div className="floating-actions-wrap">
-      <a href="tel:0754013974" className="floating-btn floating-btn-call" aria-label="Call 0754013974">
+      <a href="tel:+94754013974" className="floating-btn floating-btn-call" aria-label="Call 0754013974">
         <i className="fa-solid fa-phone"></i>
         <span className="tooltip">Call 0754013974</span>
       </a>

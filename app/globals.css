@@ -1645,3 +1645,14 @@ p  { color: var(--text-muted); line-height: 1.7; }
   border-top: 1px solid var(--border);
 }
 
+
+/* ============================================================
+   FIXES: tablet booking layout, phone map height, footer contrast
+   ============================================================ */
+@media (max-width: 1024px) {
+  .booking-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
+.map-wrap iframe { height: 100% !important; }
+.footer-brand p, .footer-col p { color: rgba(255,255,255,0.78); }
+.footer-col ul li a { color: rgba(255,255,255,0.78); }
+.footer-bottom { color: rgba(255,255,255,0.70); }

@@ -47,7 +47,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/sparrow.8020/" className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i className="fa-brands fa-instagram"></i>
             </a>
-            <a href="tel:0754013974" className="social-btn" aria-label="Phone">
+            <a href="tel:+94754013974" className="social-btn" aria-label="Phone">
               <i className="fa-solid fa-phone"></i>
             </a>
             <a href="mailto:sparrowtravels.kili@gmail.com" className="social-btn" aria-label="Email">
@@ -134,7 +134,7 @@ export default function Footer() {
           </h5>
           <div className="footer-col-content">
             <div className="footer-col-content-inner">
-              <p><a href="tel:0754013974" className="footer-location-link">📞 0754013974</a></p>
+              <p><a href="tel:+94754013974" className="footer-location-link">📞 0754013974</a></p>
               <p style={{ marginTop: '.5rem' }}><a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="footer-location-link">📱 WhatsApp: 0754013974 (24/7)</a></p>
               <p style={{ marginTop: '.5rem' }}><a href="mailto:sparrowtravels.kili@gmail.com" className="footer-location-link">📧 sparrowtravels.kili@gmail.com</a></p>
               <p style={{ marginTop: '.5rem' }}>
@@ -148,7 +148,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom container">
-        <span>© 2025 Sparrow Travels. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Sparrow Travels. All rights reserved.</span>
         <span>Made with ❤️ for Sri Lanka Tourism</span>
       </div>
     </footer>

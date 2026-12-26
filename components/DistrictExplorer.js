@@ -16,7 +16,8 @@ export const SRI_LANKA_DISTRICTS = [
       { name: "Jaffna Dutch Fort", icon: "🏰", description: "Historic 17th-century star-shaped coastal fortress built by the Portuguese and expanded by the Dutch, overlooking the Jaffna Lagoon." },
       { name: "Casuarina Beach (Karainagar)", icon: "🏖️", description: "Pristine white sand beach with shallow, calm turquoise waters surrounded by shady casuarina trees — ideal for family swimming." },
       { name: "Nainativu (Nagadeepa) Island", icon: "🚤", description: "Sacred island reached by scenic ferry boat, home to Nagapooshani Amman Kovil and Nagadeepa Purana Vihara." },
-      { name: "Keerimalai Sacred Water Spring", icon: "🌊", description: "Natural freshwater spring adjoining the ocean, famous for its therapeutic mineral-rich bathing ponds." }
+      { name: "Keerimalai Sacred Water Spring", icon: "🌊", description: "Natural freshwater spring adjoining the ocean, famous for its therapeutic mineral-rich bathing ponds." },
+      { name: "Kandarodai Ancient Ruins", icon: "🏛️", description: "Mysterious archaeological site containing dozens of miniature stone stupas dating back over 2,000 years." }
     ]
   },
   {
@@ -37,11 +38,10 @@ export const SRI_LANKA_DISTRICTS = [
     id: "vavuniya",
     name: "Vavuniya",
     province: "Northern",
-    tagline: "Northern Gateway Town, Ancient Ruins & Scenic Lakes",
-    highlights: ["Kandarodai Ruins", "Vavuniya Tank", "Madukanda Vihara", "Archaeological Museum"],
+    tagline: "Northern Gateway Town, Ancient Temples & Scenic Lakes",
+    highlights: ["Vavuniya Tank", "Madukanda Vihara", "Archaeological Museum"],
     overview: "Vavuniya serves as the historical gateway between southern and northern Sri Lanka, featuring ancient Buddhist and Hindu heritage sites amidst tranquil lakes.",
     places: [
-      { name: "Kandarodai Ancient Ruins", icon: "🏛️", description: "Mysterious archaeological site containing dozens of miniature stone stupas dating back over 2,000 years." },
       { name: "Vavuniya Tank & Clock Tower", icon: "🌅", description: "Central city landmark surrounded by a scenic lake promenade, popular for evening strolls and local street food." },
       { name: "Madukanda Sri Dalada Vihara", icon: "🛕", description: "Historic temple where the Sacred Tooth Relic was temporarily sheltered during its ancient journey across Sri Lanka." },
       { name: "Vavuniya Archaeological Museum", icon: "🏺", description: "Displays rare ancient stone statues, inscriptions, and artifacts discovered across the Northern Province." }

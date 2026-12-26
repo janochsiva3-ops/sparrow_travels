@@ -4,7 +4,7 @@ import StatCounters from '@/components/StatCounters';
 export const metadata = {
   title: 'About Us – Sparrow Travels Sri Lanka',
   description:
-    "Learn about Sparrow Travels — Sri Lanka's trusted travel partner with 10+ years of experience, professional drivers, and exceptional customer service.",
+    "Learn about Sparrow Travels — Sri Lanka's trusted travel partner with 2+ years of experience, professional drivers, and exceptional customer service.",
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
             <Link href="/">Home</Link> <span>/</span> <span>About Us</span>
           </div>
           <h1>About Sparrow Travels</h1>
-          <p>A decade of exploring Sri Lanka. Built on trust, service, and a deep love for this beautiful island.</p>
+          <p>Exploring Sri Lanka for 2+ years. Built on trust, service, and a deep love for this beautiful island.</p>
         </div>
       </div>
 
@@ -33,7 +33,7 @@ export default function AboutPage() {
                 Sparrow Travels was founded with one simple mission: to provide travellers with the most comfortable, reliable, and memorable journey across the island of Sri Lanka.
               </p>
               <p style={{ marginBottom: '1rem' }}>
-                Over the past decade, we have had the privilege of serving hundreds of happy clients from around the world — helping them discover the breathtaking landscapes, rich cultural heritage, and warm hospitality that Sri Lanka is famous for.
+                For more than two years, we have had the privilege of serving 100+ happy clients from around the world — helping them discover the breathtaking landscapes, rich cultural heritage, and warm hospitality that Sri Lanka is famous for.
               </p>
               <p>
                 From the ancient rock fortress of Sigiriya to the misty tea hills of Nuwara Eliya, from the golden beaches of Galle to the wildlife-rich Yala National Park — we know this island inside out, and we love sharing it with you.
@@ -161,7 +161,7 @@ export default function AboutPage() {
         <div className="container text-center">
           <h2 style={{ color: 'var(--white)', marginBottom: '.75rem' }}>Ready to Travel With Us?</h2>
           <p style={{ color: 'rgba(255,255,255,.75)', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: '500px', marginInline: 'auto' }}>
-            Join hundreds of satisfied travellers who have trusted Sparrow Travels for their Sri Lanka adventures.
+            Join 100+ satisfied travellers who have trusted Sparrow Travels for their Sri Lanka adventures.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/booking" className="btn btn-accent btn-lg">

@@ -52,7 +52,7 @@ export default function ContactForm() {
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            placeholder="0754013974"
+            pattern="\+?[0-9 \-]{9,17}" title="Enter a valid phone number, for example 0754013974 or +94754013974" placeholder="0754013974"
             required
           />
         </div>

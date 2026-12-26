@@ -55,7 +55,7 @@ export default function ContactPage() {
             </a>
 
             <a
-              href="tel:0754013974"
+              href="tel:+94754013974"
               className="card"
               style={{ padding: '1.75rem', textAlign: 'center', textDecoration: 'none', display: 'block' }}
             >
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     <p>0754013974</p>
                   </div>
                 </a>
-                <a href="tel:0754013974" className="contact-info-card">
+                <a href="tel:+94754013974" className="contact-info-card">
                   <div className="contact-info-icon">
                     <i className="fa-solid fa-phone"></i>
                   </div>

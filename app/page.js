@@ -84,7 +84,7 @@ export default function HomePage() {
                   >
                     <i className="fa-brands fa-whatsapp"></i> WhatsApp 0754013974
                   </a>
-                  <a href="tel:0754013974" className="btn btn-outline-white">
+                  <a href="tel:+94754013974" className="btn btn-outline-white">
                     <i className="fa-solid fa-phone"></i> Call 0754013974
                   </a>
                 </div>
@@ -200,7 +200,7 @@ export default function HomePage() {
             <div className="feature-card">
               <div className="feature-icon">⭐</div>
               <h4>Trusted Service</h4>
-              <p>500+ happy clients and counting. We take pride in every 5-star experience.</p>
+              <p>100+ happy clients and counting. We take pride in every 5-star experience.</p>
             </div>
           </div>
         </div>
@@ -225,7 +225,7 @@ export default function HomePage() {
                   <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>✓</span> Driver included in all bookings
                 </li>
                 <li style={{ display: 'flex', gap: '.75rem', alignItems: 'center', fontSize: '.95rem', color: 'var(--text-muted)' }}>
-                  <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>✓</span> Vehicles for 2 to 14+ passengers
+                  <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>✓</span> Vehicles for 1 to 30 passengers
                 </li>
                 <li style={{ display: 'flex', gap: '.75rem', alignItems: 'center', fontSize: '.95rem', color: 'var(--text-muted)' }}>
                   <span style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>✓</span> Transparent pricing — no hidden fees
@@ -251,7 +251,7 @@ export default function HomePage() {
                   <p className="vehicle-subtitle">Our most popular choice for group tours</p>
                   <div className="vehicle-specs">
                     <div className="vehicle-spec">
-                      <span className="spec-icon">👥</span> 10 Seats
+                      <span className="spec-icon">👥</span> 8 - 10 Seats
                     </div>
                     <div className="vehicle-spec">
                       <span className="spec-icon">❄️</span> Air Conditioned
@@ -350,7 +350,7 @@ export default function HomePage() {
                 <div className="pricing-usd">Toyota KDH Van</div>
                 <ul className="pricing-features-list">
                   <li><i className="fa-solid fa-check"></i> Door-to-Door Pickup in Northern Districts</li>
-                  <li><i className="fa-solid fa-check"></i> 08–10 Passenger Capacity</li>
+                  <li><i className="fa-solid fa-check"></i> 8–10 Passenger Capacity</li>
                   <li><i className="fa-solid fa-check"></i> Flexible Refreshment & Meal Stops</li>
                   <li><i className="fa-solid fa-check"></i> Safe, Experienced Driver</li>
                 </ul>
@@ -396,7 +396,7 @@ export default function HomePage() {
             <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-outline-white btn-lg">
               <i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp
             </a>
-            <a href="tel:0754013974" className="btn btn-outline-white btn-lg">
+            <a href="tel:+94754013974" className="btn btn-outline-white btn-lg">
               <i className="fa-solid fa-phone"></i> Call 0754013974
             </a>
           </div>

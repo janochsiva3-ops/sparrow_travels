@@ -62,7 +62,7 @@ export default function VehiclesPage() {
                 </div>
                 <p className="vehicle-subtitle">Air Conditioned | Professional Driver</p>
                 <div className="vehicle-specs">
-                  <div className="vehicle-spec"><span className="spec-icon">👥</span> 10 - 14 Seats</div>
+                  <div className="vehicle-spec"><span className="spec-icon">👥</span> 8 - 10 Seats</div>
                   <div className="vehicle-spec"><span className="spec-icon">❄️</span> Dual Air Conditioning</div>
                   <div className="vehicle-spec"><span className="spec-icon">🧳</span> Large Luggage Capacity</div>
                   <div className="vehicle-spec"><span className="spec-icon">🧑‍✈️</span> Chauffeur Included</div>
@@ -165,7 +165,7 @@ export default function VehiclesPage() {
             <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg">
               <i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp
             </a>
-            <a href="tel:0754013974" className="btn btn-outline-white btn-lg">
+            <a href="tel:+94754013974" className="btn btn-outline-white btn-lg">
               <i className="fa-solid fa-phone"></i> Call 0754013974
             </a>
             <Link href="/booking" className="btn btn-outline-white btn-lg">

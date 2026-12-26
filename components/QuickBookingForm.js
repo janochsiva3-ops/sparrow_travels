@@ -118,23 +118,27 @@ function getRouteInfo(from, to) {
   const c1 = normalizeCity(from);
   const c2 = normalizeCity(to);
 
-  if (c1 && c2 && c1 === c2) {
-    return { km: 18, time: '30 min (Local Zone)', highway: 'Town / Local City Limits' };
-  }
-
   const key1 = `${c1}-${c2}`;
   const key2 = `${c2}-${c1}`;
 
   if (CITY_MATRIX[key1]) return CITY_MATRIX[key1];
   if (CITY_MATRIX[key2]) return CITY_MATRIX[key2];
 
-  // Fallback estimation calculation for unlisted custom location pairs
-  return { km: 185, time: '3 hrs 40 min', highway: 'Island Main Highway' };
+  // Unlisted or same-city trips: no made-up figures, we confirm by WhatsApp
+  return null;
 }
 
 export default function QuickBookingForm() {
   const [viewMode, setViewMode] = useState('quick'); // 'quick' or 'analyse'
   const [tripType, setTripType] = useState('One-Way');
+
+  // Earliest selectable date (visitor's local date), set after load
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    setToday(d.toISOString().slice(0, 10));
+  }, []);
   const [formData, setFormData] = useState({
     from: '',
     to: '',
@@ -235,7 +239,7 @@ export default function QuickBookingForm() {
           Trip Booking & Route Analyzer
         </h3>
         <p style={{ fontSize: '.88rem', color: 'var(--text-muted)', margin: 0 }}>
-          View accurate trip distance & travel time or send a direct quick booking to WhatsApp!
+          View estimated trip distance & travel time or send a direct quick booking to WhatsApp!
         </p>
       </div>
 
@@ -279,10 +283,14 @@ export default function QuickBookingForm() {
         <div className={`transparent-details-box mobile-step-field ${hasTo ? 'visible step-visible' : ''}`}>
           <div className="transparent-badge-header">
             <span className="transparent-badge">
-              <i className="fa-solid fa-shield-halved"></i> Accurate Distance & Travel Time Details
+              <i className="fa-solid fa-shield-halved"></i> Estimated Distance & Travel Time
             </span>
             <span className="transparent-badge-note">
-              {formData.from && formData.to ? '⚡ Live Route Calculation' : 'ℹ️ Select Pickup & Dropoff for Live Calculation'}
+              {routeDetails
+                ? '⚡ Route Estimate'
+                : formData.from && formData.to
+                  ? 'ℹ️ We will confirm the distance for this trip on WhatsApp'
+                  : 'ℹ️ Select Pickup & Dropoff for an Estimate'}
             </span>
           </div>
 
@@ -306,7 +314,7 @@ export default function QuickBookingForm() {
 
           <div className="transparent-metrics-grid">
             <div className="transparent-metric-card">
-              <span className="label">Exact Distance</span>
+              <span className="label">Est. Distance</span>
               <span className="value">{routeDetails ? `${routeDetails.km} km` : '-'}</span>
             </div>
             <div className="transparent-metric-card">
@@ -379,14 +387,14 @@ export default function QuickBookingForm() {
           {/* STEP 3: Departure Date */}
           <div className={`form-group step-date mobile-step-field ${hasTo ? 'visible step-visible' : ''}`}>
             <label>📅 Departure Date *</label>
-            <input type="date" name="date" value={formData.date} onChange={handleChange} required />
+            <input type="date" name="date" min={today} value={formData.date} onChange={handleChange} required />
           </div>
 
           {/* STEP 3b: Return Date (If Return trip active) */}
           {tripType === 'Return' && (
             <div className={`form-group step-return-date mobile-step-field ${hasDate ? 'visible step-visible' : ''}`}>
               <label>🔙 Return Date *</label>
-              <input type="date" name="return_date" value={formData.return_date} onChange={handleChange} required />
+              <input type="date" name="return_date" min={formData.date || today} value={formData.return_date} onChange={handleChange} required />
             </div>
           )}
 
@@ -397,7 +405,7 @@ export default function QuickBookingForm() {
               <option value="1-3 Passengers">1-3 Passengers</option>
               <option value="4-7 Passengers">4-7 Passengers</option>
               <option value="8-10 Passengers">8-10 Passengers</option>
-              <option value="11-14+ Passengers">11-14+ Passengers</option>
+              <option value="11-30 Passengers">11-30 Passengers (Mini Bus)</option>
             </select>
           </div>
         </div>
@@ -408,7 +416,7 @@ export default function QuickBookingForm() {
           <div className={`form-group step-vehicle mobile-step-field ${hasPassengers ? 'visible step-visible' : ''}`}>
             <label>🚐 Preferred Vehicle *</label>
             <select name="vehicle" value={formData.vehicle} onChange={handleChange} required className="form-control">
-              <option value="Toyota KDH Van">Toyota KDH Van (AC, 10-14 Seats)</option>
+              <option value="Toyota KDH Van">Toyota KDH Van (AC, 8-10 Seats)</option>
               <option value="Budget Car (Wagon R)">Budget Car - Wagon R (AC, 1-3 Seats)</option>
               <option value="Mini Bus">Tourist Mini Bus (AC, 15-30 Seats)</option>
             </select>
@@ -426,7 +434,7 @@ export default function QuickBookingForm() {
           {/* STEP 7: Phone / WhatsApp */}
           <div className={`form-group step-phone mobile-step-field ${hasName ? 'visible step-visible' : ''}`}>
             <label>📞 Phone / WhatsApp *</label>
-            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="0754013974" required />
+            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} pattern="\+?[0-9 \-]{9,17}" title="Enter a valid phone number, for example 0754013974 or +94754013974" placeholder="0754013974" required />
           </div>
 
           {/* STEP 8: Submit Button */}

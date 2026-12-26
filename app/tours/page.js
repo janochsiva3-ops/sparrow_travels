@@ -5,7 +5,7 @@ import DistrictExplorer from '@/components/DistrictExplorer';
 export const metadata = {
   title: 'Tours & Destinations – Sparrow Travels Sri Lanka',
   description:
-    'Discover Sri Lanka&apos;s most beautiful destinations with Sparrow Travels. Explore Sigiriya, Kandy, Ella, Galle, Yala, Jaffna and more.',
+    'Discover Sri Lanka’s most beautiful destinations with Sparrow Travels. Explore Sigiriya, Kandy, Ella, Galle, Yala, Jaffna and more.',
 };
 
 export default function ToursPage() {
@@ -236,13 +236,13 @@ export default function ToursPage() {
             <div className="tour-card">
               <div className="tour-img-wrap" style={{ background: 'linear-gradient(135deg,#5c1a1a,#8a3333)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <div style={{ textAlign: 'center', padding: '2rem' }}>
-                  <div style={{ fontSize: '4rem', marginBottom: '.5rem' }}>🕌</div>
+                  <div style={{ fontSize: '4rem', marginBottom: '.5rem' }}>🛕</div>
                   <p style={{ color: 'rgba(255,255,255,.8)', fontSize: '.9rem' }}>Jaffna</p>
                 </div>
                 <div className="tour-duration">⏱ 2–3 Days</div>
               </div>
               <div className="tour-body">
-                <h3>🕌 Jaffna</h3>
+                <h3>🛕 Jaffna</h3>
                 <p>The cultural heart of northern Sri Lanka, Jaffna offers a unique Tamil heritage experience. Explore the ancient Dutch fort, vibrant Hindu temples, and the serene Jaffna Lagoon islands.</p>
                 <div className="tour-highlights">
                   <span className="tour-highlight">Jaffna Fort</span>
@@ -271,7 +271,7 @@ export default function ToursPage() {
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/booking" className="btn btn-accent btn-lg"><i className="fa-solid fa-calendar-check"></i> Book Your Tour</Link>
             <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-outline-white btn-lg"><i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
-            <a href="tel:0754013974" className="btn btn-outline-white btn-lg"><i className="fa-solid fa-phone"></i> Call 0754013974</a>
+            <a href="tel:+94754013974" className="btn btn-outline-white btn-lg"><i className="fa-solid fa-phone"></i> Call 0754013974</a>
           </div>
         </div>
       </section>

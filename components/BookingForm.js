@@ -8,6 +8,15 @@ function BookingFormContent() {
   const searchParams = useSearchParams();
   const [tripType, setTripType] = useState('One-Way');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+
+  // Earliest selectable date (visitor's local date), set after load
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    setToday(d.toISOString().slice(0, 10));
+  }, []);
 
   const [formData, setFormData] = useState({
     from: '',
@@ -35,6 +44,11 @@ function BookingFormContent() {
     }));
   }, [searchParams]);
 
+  // Bring the "press Send in WhatsApp" message into view after submitting
+  useEffect(() => {
+    if (submitted) document.getElementById('bookingSuccess')?.scrollIntoView({ block: 'center' });
+  }, [submitted]);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -60,7 +74,9 @@ function BookingFormContent() {
       `-----------------------------------\n` +
       `Please confirm price and vehicle availability. Thank you!`;
 
-    window.open(`https://api.whatsapp.com/send?phone=94754013974&text=${encodeURIComponent(msg)}`, '_blank');
+    const url = `https://api.whatsapp.com/send?phone=94754013974&text=${encodeURIComponent(msg)}`;
+    setWhatsappUrl(url);
+    window.open(url, '_blank');
     setSubmitted(true);
   };
 
@@ -70,16 +86,19 @@ function BookingFormContent() {
         {submitted ? (
           <div id="bookingSuccess" className="booking-success" style={{ display: 'block' }}>
             <div className="success-icon">
-              <i className="fa-solid fa-check"></i>
+              <i className="fa-brands fa-whatsapp"></i>
             </div>
-            <h3 style={{ marginBottom: '.5rem' }}>Booking Request Sent!</h3>
+            <h3 style={{ marginBottom: '.5rem' }}>One Last Step: Press Send in WhatsApp</h3>
             <p style={{ marginBottom: '1.5rem' }}>
-              Your transfer details have been generated and sent to our WhatsApp team. We will review your route and confirm your quote & vehicle instantly.
+              Your booking message is ready, but we only receive it after you press Send in WhatsApp. If WhatsApp did not open, use the button below.
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a href="https://wa.me/94754013974" target="_blank" rel="noopener noreferrer" className="btn btn-accent">
-                <i className="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+                <i className="fa-brands fa-whatsapp"></i> Open My Booking in WhatsApp
               </a>
+              <button type="button" className="btn btn-outline" onClick={() => setSubmitted(false)}>
+                Edit Details
+              </button>
               <Link href="/" className="btn btn-primary">
                 Back to Home
               </Link>
@@ -145,6 +164,7 @@ function BookingFormContent() {
                   type="date"
                   id="b-date"
                   name="date"
+                  min={today}
                   value={formData.date}
                   onChange={handleChange}
                   required
@@ -158,6 +178,7 @@ function BookingFormContent() {
                     type="date"
                     id="b-return-date"
                     name="return_date"
+                    min={formData.date || today}
                     value={formData.return_date}
                     onChange={handleChange}
                     required
@@ -177,7 +198,7 @@ function BookingFormContent() {
                   <option value="1-3 Passengers">1-3 Passengers</option>
                   <option value="4-7 Passengers">4-7 Passengers</option>
                   <option value="8-10 Passengers">8-10 Passengers</option>
-                  <option value="11-14+ Passengers">11-14+ Passengers</option>
+                  <option value="11-30 Passengers">11-30 Passengers (Mini Bus)</option>
                 </select>
               </div>
             </div>
@@ -194,7 +215,7 @@ function BookingFormContent() {
                   onChange={handleChange}
                   required
                 >
-                  <option value="Toyota KDH Van">Toyota KDH Van (10-14 Seats, AC)</option>
+                  <option value="Toyota KDH Van">Toyota KDH Van (8-10 Seats, AC)</option>
                   <option value="Budget Car (Wagon R)">Budget Car - Wagon R (1-3 Seats, AC)</option>
                   <option value="Mini Bus">Tourist Mini Bus (15-30 Seats, AC)</option>
                 </select>
@@ -223,7 +244,7 @@ function BookingFormContent() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="0754013974"
+                  pattern="\+?[0-9 \-]{9,17}" title="Enter a valid phone number, for example 0754013974 or +94754013974" placeholder="0754013974"
                   required
                 />
               </div>
