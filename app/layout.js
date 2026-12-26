@@ -8,11 +8,18 @@ import { siteUrl } from '@/lib/siteUrl';
 
 const { title, description } = pageMetadata('/');
 
-export const metadata = { metadataBase: new URL(siteUrl), title, description };
+export const metadata = {
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  manifest: '/app-manifest/en',
+  appleWebApp: { title: 'Sparrow', statusBarStyle: 'default' },
+};
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1.0,
+  themeColor: '#081b38',
 };
 
 export default function RootLayout({ children }) {

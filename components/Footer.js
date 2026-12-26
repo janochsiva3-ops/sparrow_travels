@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n/client';
 import { useState } from 'react';
 import Link from '@/components/LocaleLink';
 import Image from 'next/image';
+import InstallApp from '@/components/InstallApp';
 
 export default function Footer() {
   const { t, lang } = useT();
@@ -56,6 +57,7 @@ export default function Footer() {
               <i className="fa-solid fa-envelope"></i>
             </a>
           </div>
+          <InstallApp />
         </div>
 
         <div className={`footer-col ${openSections.pages ? 'open' : ''}`}>

@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n/client';
 import { useState, useEffect } from 'react';
 import Link from '@/components/LocaleLink';
 import Image from 'next/image';
+import InstallApp from '@/components/InstallApp';
 import LanguageMenu from '@/components/LanguageMenu';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -149,6 +150,7 @@ export default function Navbar() {
         >
           {t("📋 Book a Trip")}
         </Link>
+        <InstallApp />
       </div>
     </>
   );
