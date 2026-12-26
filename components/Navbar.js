@@ -1,14 +1,15 @@
 'use client';
 
+import { useT } from '@/lib/i18n/client';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function Navbar() {
+  const { t, lang, path: pathname } = useT();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,55 +29,76 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
+      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar" lang={lang}>
         <div className="container nav-inner">
           <Link href="/" className="nav-logo" onClick={closeMenu}>
             <Image
               src="/images/logo.png"
-              alt="Sparrow Travels Logo"
+              alt={t("Sparrow Travels Logo")}
               width={44}
               height={44}
               className="nav-logo-img"
             />
-            Sparrow <span className="accent">Travels</span>
+            {t("Sparrow")}{' '}<span className="accent">{t("Travels")}</span>
           </Link>
 
           <ul className="nav-links">
             <li>
               <Link href="/" className={isActive('/') ? 'active' : ''}>
-                Home
+                {t("Home")}
               </Link>
             </li>
             <li>
               <Link href="/vehicles" className={isActive('/vehicles') ? 'active' : ''}>
-                Vehicles
+                {t("Vehicles")}
               </Link>
             </li>
             <li>
               <Link href="/tours" className={isActive('/tours') ? 'active' : ''}>
-                Tours
+                {t("Tours")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/airport-transfers" className={isActive('/airport-transfers') ? 'active' : ''}>
+                {t("Airport Transfers")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/gallery" className={isActive('/gallery') ? 'active' : ''}>
+                {t("Gallery")}
               </Link>
             </li>
             <li>
               <Link href="/about" className={isActive('/about') ? 'active' : ''}>
-                About Us
+                {t("About Us")}
               </Link>
             </li>
             <li>
               <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
-                Contact
+                {t("Contact")}
               </Link>
             </li>
           </ul>
 
+          <LanguageSwitcher className="lang-switch-desktop" />
+
           <Link href="/booking" className={`btn btn-accent nav-cta ${isActive('/booking') ? 'active' : ''}`}>
-            Book a Trip
+            {t("Book a Trip")}
           </Link>
 
           <button
+            type="button"
+            className="nav-language"
+            aria-label={t("Change language")}
+            aria-expanded={isMobileOpen}
+            onClick={() => setIsMobileOpen(!isMobileOpen)}
+          >
+            <i className="fa-solid fa-globe" aria-hidden="true"></i>
+          </button>
+          <button
             className={`nav-hamburger ${isMobileOpen ? 'active' : ''}`}
             id="hamburger"
-            aria-label="Toggle menu"
+            aria-label={t("Toggle menu")}
             aria-expanded={isMobileOpen}
             onClick={() => setIsMobileOpen(!isMobileOpen)}
           >
@@ -95,28 +117,35 @@ export default function Navbar() {
       ></div>
 
       {/* Mobile Drawer */}
-      <div className={`mobile-menu ${isMobileOpen ? 'open' : ''}`} id="mobileMenu">
+      <div className={`mobile-menu ${isMobileOpen ? 'open' : ''}`} id="mobileMenu" lang={lang}>
+        <LanguageSwitcher onNavigate={closeMenu} />
         <Link href="/" className={isActive('/') ? 'active' : ''} onClick={closeMenu}>
-          Home
+          {t("Home")}
         </Link>
         <Link href="/vehicles" className={isActive('/vehicles') ? 'active' : ''} onClick={closeMenu}>
-          Vehicles
+          {t("Vehicles")}
         </Link>
         <Link href="/tours" className={isActive('/tours') ? 'active' : ''} onClick={closeMenu}>
-          Tours & Destinations
+          {t("Tours & Destinations")}
+        </Link>
+        <Link href="/airport-transfers" className={isActive('/airport-transfers') ? 'active' : ''} onClick={closeMenu}>
+          {t("Airport Transfers")}
+        </Link>
+        <Link href="/gallery" className={isActive('/gallery') ? 'active' : ''} onClick={closeMenu}>
+          {t("Gallery")}
         </Link>
         <Link href="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMenu}>
-          About Us
+          {t("About Us")}
         </Link>
         <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>
-          Contact
+          {t("Contact")}
         </Link>
         <Link
           href="/booking"
           onClick={closeMenu}
           className={`mobile-cta ${isActive('/booking') ? 'active' : ''}`}
         >
-          📋 Book a Trip
+          {t("📋 Book a Trip")}
         </Link>
       </div>
     </>

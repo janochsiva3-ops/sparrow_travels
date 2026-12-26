@@ -2,12 +2,13 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
+import { Analytics } from '@vercel/analytics/next';
+import { pageMetadata } from '@/lib/i18n/metadata';
+import { siteUrl } from '@/lib/siteUrl';
 
-export const metadata = {
-  title: "Sparrow Travels – Sri Lanka's Trusted Travel Partner",
-  description:
-    'Sparrow Travels offers premium Sri Lanka tours, comfortable vehicles, private vans, and personalized travel experiences across Sri Lanka.',
-};
+const { title, description } = pageMetadata('/');
+
+export const metadata = { metadataBase: new URL(siteUrl), title, description };
 
 export const viewport = {
   width: 'device-width',
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <FloatingActions />
+        <Analytics />
       </body>
     </html>
   );

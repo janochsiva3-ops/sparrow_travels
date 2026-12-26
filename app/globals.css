@@ -3,7 +3,7 @@
    Style: Ultra-Modern | Premium | Glassmorphism
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap");
 
 :root {
   --primary:      #0f2952;
@@ -41,13 +41,13 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
-body { font-family: "Inter", sans-serif; color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+body { font-family: "Inter", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 button, input, select, textarea { font-family: inherit; }
 
-h1,h2,h3,h4,h5 { font-family: "Outfit", sans-serif; font-weight: 800; line-height: 1.18; color: var(--text); }
+h1,h2,h3,h4,h5 { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 800; line-height: 1.18; color: var(--text); }
 h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
 h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
 h3 { font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
@@ -55,7 +55,7 @@ h4 { font-size: 1.1rem; }
 p  { color: var(--text-muted); line-height: 1.7; }
 
 .section-label {
-  font-family: "Outfit", sans-serif; font-size: 0.75rem; font-weight: 700;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 0.75rem; font-weight: 700;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
   margin-bottom: 0.6rem; display: inline-flex; align-items: center; gap: 0.5rem;
 }
@@ -77,7 +77,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .topbar { display: none; }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 1rem; }
 .topbar-left, .topbar-right { display: flex; align-items: center; gap: 1.25rem; }
-.topbar-item { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.78); transition: var(--transition); font-family: "Outfit", sans-serif; }
+.topbar-item { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.78); transition: var(--transition); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; }
 .topbar-item:hover { color: var(--accent-lt); }
 .topbar-item i { font-size: 0.75rem; color: var(--accent); }
 .topbar-social { display: flex; align-items: center; gap: 0.5rem; }
@@ -89,12 +89,12 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .navbar { position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h); background: rgba(8,27,56,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.10); transition: box-shadow var(--transition), background var(--transition); }
 .navbar.scrolled { background: rgba(8,27,56,1); box-shadow: var(--shadow-md); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-.nav-logo { display: flex; align-items: center; gap: 0.7rem; font-family: "Outfit", sans-serif; font-weight: 900; font-size: 1.35rem; color: var(--white); letter-spacing: -0.02em; }
+.nav-logo { display: flex; align-items: center; gap: 0.7rem; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 900; font-size: 1.35rem; color: var(--white); letter-spacing: -0.02em; }
 .nav-logo-img { height: 44px; width: auto; border-radius: 0; object-fit: contain; background: transparent; }
 .nav-logo .logo-icon { width: 42px; height: 42px; background: var(--grad-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; box-shadow: var(--shadow-blue); }
 .nav-logo span.accent { color: var(--accent); }
 .nav-links { display: flex; align-items: center; gap: 0; }
-.nav-links a { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 0.88rem; color: rgba(255,255,255,0.75); padding: 0.55rem 1rem; border-radius: var(--radius-sm); transition: var(--transition); position: relative; }
+.nav-links a { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 600; font-size: 0.88rem; color: rgba(255,255,255,0.75); padding: 0.55rem 1rem; border-radius: var(--radius-sm); transition: var(--transition); position: relative; }
 .nav-links a::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 0; height: 2px; background: var(--accent); border-radius: 2px; transform: translateX(-50%); transition: width var(--transition); }
 .nav-links a:hover { color: var(--accent-lt); }
 .nav-links a:hover::after { width: calc(100% - 2rem); }
@@ -113,14 +113,14 @@ p  { color: var(--text-muted); line-height: 1.7; }
 
 .mobile-menu { display: block; position: fixed; top: calc(var(--topbar-h) + var(--nav-h)); left: 0; right: 0; background: var(--white); border-bottom: 3px solid var(--accent); padding: 0.75rem 1.25rem 1.25rem; box-shadow: var(--shadow-xl); z-index: 999; transform: translateY(-120%); opacity: 0; pointer-events: none; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
 .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-.mobile-menu a { display: flex; align-items: center; min-height: 48px; padding: 0.75rem 1rem; font-family: "Outfit", sans-serif; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); font-size: 0.95rem; text-decoration: none; }
+.mobile-menu a { display: flex; align-items: center; min-height: 48px; padding: 0.75rem 1rem; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); font-size: 0.95rem; text-decoration: none; }
 .mobile-menu a:hover { color: var(--accent-dk); background: var(--bg); padding-left: 1.25rem; }
 .mobile-menu a.active { color: var(--primary); background: var(--bg2); font-weight: 700; border-left: 3px solid var(--accent); }
 .mobile-menu a.mobile-cta { background: var(--grad-accent); color: var(--primary-dk) !important; font-weight: 800; justify-content: center; margin-top: 0.75rem; border-bottom: none; box-shadow: 0 4px 14px rgba(232,168,0,0.35); }
 .mobile-menu a.mobile-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,168,0,0.50); padding-left: 1rem; }
 
 /* BUTTONS */
-.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: var(--radius-sm); font-family: "Outfit", sans-serif; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; transition: var(--transition); white-space: nowrap; position: relative; letter-spacing: 0.02em; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: var(--radius-sm); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; transition: var(--transition); white-space: nowrap; position: relative; letter-spacing: 0.02em; }
 .btn-primary { background: var(--grad-primary); color: var(--white); box-shadow: var(--shadow-blue); }
 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(15,41,82,0.50); }
 .btn-accent { background: var(--grad-accent); color: var(--primary-dk); box-shadow: 0 4px 20px rgba(232,168,0,0.35); }
@@ -142,7 +142,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .card-glass { background: rgba(255,255,255,0.75); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5); box-shadow: var(--shadow-md); }
 
 /* BADGE */
-.badge { display: inline-block; padding: 0.25rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; font-family: "Outfit", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.badge { display: inline-block; padding: 0.25rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
 .badge-primary { background: rgba(15,41,82,0.10); color: var(--primary); }
 .badge-accent  { background: rgba(232,168,0,0.14); color: var(--accent-dk); }
 .badge-green   { background: rgba(34,139,34,0.10); color: #1a6b1a; }
@@ -165,9 +165,9 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
 .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
 .hero-stat { color: var(--white); }
-.hero-stat .num { font-family: "Outfit", sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--accent-lt); display: block; line-height: 1; margin-bottom: 0.2rem; }
+.hero-stat .num { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--accent-lt); display: block; line-height: 1; margin-bottom: 0.2rem; }
 .hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.65); font-weight: 500; }
-.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(232,168,0,0.15); border: 1px solid rgba(232,168,0,0.35); color: var(--accent-lt); padding: 0.4rem 1rem; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; font-family: "Outfit", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.25rem; animation: badgePulse 3s ease-in-out infinite; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(232,168,0,0.15); border: 1px solid rgba(232,168,0,0.35); color: var(--accent-lt); padding: 0.4rem 1rem; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.25rem; animation: badgePulse 3s ease-in-out infinite; }
 @keyframes badgePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(232,168,0,0); } 50% { box-shadow: 0 0 0 6px rgba(232,168,0,0.12); } }
 .hero-badge i { font-size: 0.75rem; }
 
@@ -179,7 +179,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .hero-logo-card h3 { color: var(--white); font-size: 1.25rem; margin-bottom: 0.5rem; }
 .hero-logo-card p { color: rgba(255,255,255,0.72); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.25rem; }
 .hero-logo-features { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-.hero-logo-tag { background: rgba(255,255,255,0.07); color: var(--accent-lt); padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(232,168,0,0.25); font-family: "Outfit", sans-serif; }
+.hero-logo-tag { background: rgba(255,255,255,0.07); color: var(--accent-lt); padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(232,168,0,0.25); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; }
 .hero-form-card { background: var(--white); border-radius: var(--radius-md); padding: 2rem; box-shadow: var(--shadow-xl); }
 .hero-form-card h3 { margin-bottom: 1.25rem; font-size: 1.2rem; color: var(--primary); }
 
@@ -191,7 +191,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .about-hero p, .contact-hero p, .page-hero p { opacity: 0.78; max-width: 560px; margin-inline: auto; margin-top: 0.75rem; font-size: 1.05rem; }
 .page-hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 2; line-height: 0; }
 .page-hero-wave svg { display: block; width: 100%; height: auto; }
-.breadcrumb { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 1rem; font-family: "Outfit", sans-serif; font-weight: 500; }
+.breadcrumb { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 1rem; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 500; }
 .breadcrumb a { color: var(--accent-lt); transition: var(--transition); }
 .breadcrumb a:hover { color: var(--white); }
 
@@ -225,7 +225,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .testimonial-stars { color: var(--accent); margin-bottom: 1rem; font-size: 1.1rem; }
 .testimonial-text  { font-size: 1.05rem; color: var(--text); font-style: italic; margin-bottom: 1.75rem; line-height: 1.75; }
 .testimonial-author { display: flex; align-items: center; gap: 1rem; }
-.testimonial-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); flex-shrink: 0; box-shadow: var(--shadow-blue); }
+.testimonial-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); flex-shrink: 0; box-shadow: var(--shadow-blue); }
 .testimonial-author-info .name { font-weight: 700; color: var(--text); }
 .testimonial-author-info .role { font-size: 0.82rem; color: var(--text-muted); }
 .slider-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 2rem; }
@@ -234,7 +234,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .google-reviews-header { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--white); border: 1px solid var(--border); padding: 0.5rem 1.4rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); margin-bottom: 1.75rem; }
 .google-icon-svg { width: 24px; height: 24px; }
 .google-stars { color: #fbbc04; font-size: 1.1rem; }
-.google-review-badge-text { font-family: "Outfit", sans-serif; font-weight: 700; color: var(--text); font-size: 0.9rem; }
+.google-review-badge-text { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 700; color: var(--text); font-size: 0.9rem; }
 
 /* VEHICLE CARDS */
 .vehicle-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; }
@@ -242,7 +242,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .vehicle-img-wrap { aspect-ratio: 16/9; overflow: hidden; background: var(--bg2); position: relative; }
 .vehicle-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .vehicle-card:hover .vehicle-img-wrap img { transform: scale(1.08); }
-.vehicle-type-badge { position: absolute; top: 1rem; left: 1rem; background: var(--grad-accent); color: var(--primary-dk); font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.8rem; border-radius: var(--radius-pill); font-family: "Outfit", sans-serif; text-transform: uppercase; }
+.vehicle-type-badge { position: absolute; top: 1rem; left: 1rem; background: var(--grad-accent); color: var(--primary-dk); font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.8rem; border-radius: var(--radius-pill); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; text-transform: uppercase; }
 .vehicle-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
 .vehicle-body h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
 .vehicle-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; }
@@ -250,7 +250,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .vehicle-spec { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--text-muted); background: var(--bg); padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); }
 .vehicle-spec .spec-icon { font-size: 0.85rem; color: var(--primary); }
 .vehicle-price { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); margin-bottom: 1rem; }
-.vehicle-price .price { font-family: "Outfit", sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+.vehicle-price .price { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--primary); }
 .vehicle-price .per { font-size: 0.8rem; color: var(--text-muted); }
 
 /* TOUR CARDS */
@@ -259,22 +259,22 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .tour-img-wrap { aspect-ratio: 4/3; overflow: hidden; position: relative; }
 .tour-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .tour-card:hover .tour-img-wrap img { transform: scale(1.08); }
-.tour-duration { position: absolute; bottom: 0.75rem; right: 0.75rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700; color: var(--primary); font-family: "Outfit", sans-serif; }
+.tour-duration { position: absolute; bottom: 0.75rem; right: 0.75rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700; color: var(--primary); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; }
 .tour-body { padding: 1.4rem; }
 .tour-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .tour-body p  { font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.6; }
 .tour-highlights { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-.tour-highlight { font-size: 0.72rem; padding: 0.25rem 0.7rem; background: var(--bg2); border-radius: var(--radius-pill); color: var(--text-muted); font-family: "Outfit", sans-serif; font-weight: 600; border: 1px solid var(--border); }
+.tour-highlight { font-size: 0.72rem; padding: 0.25rem 0.7rem; background: var(--bg2); border-radius: var(--radius-pill); color: var(--text-muted); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 600; border: 1px solid var(--border); }
 
 /* BOOKING FORM */
 .booking-page-form { background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid var(--border); padding: 2.75rem; max-width: 760px; margin-inline: auto; }
 .form-group { margin-bottom: 1.1rem; }
-.form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; font-family: "Outfit", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
+.form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem 1.1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--text); background: var(--bg); transition: var(--transition); outline: none; }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px rgba(232,168,0,0.12); }
 .form-group textarea { resize: vertical; min-height: 110px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-section-title { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 0.82rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--bg2); text-transform: uppercase; letter-spacing: 0.08em; }
+.form-section-title { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 800; font-size: 0.82rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--bg2); text-transform: uppercase; letter-spacing: 0.08em; }
 .booking-success { text-align: center; padding: 2rem; display: none; }
 .booking-success .success-icon { width: 80px; height: 80px; border-radius: 50%; background: rgba(34,139,34,0.10); color: #1a6b1a; font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
 
@@ -282,7 +282,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .stat-card { text-align: center; padding: 2rem 1.25rem; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; overflow: hidden; }
 .stat-card::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--grad-accent); }
 .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.stat-num { font-family: "Outfit", sans-serif; font-size: 3.2rem; font-weight: 900; color: var(--primary); display: block; line-height: 1; margin-bottom: 0.35rem; }
+.stat-num { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 3.2rem; font-weight: 900; color: var(--primary); display: block; line-height: 1; margin-bottom: 0.35rem; }
 .stat-num span { color: var(--accent); }
 .stat-lbl { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
 .value-card { padding: 1.75rem; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--accent); display: flex; gap: 1.1rem; transition: var(--transition); box-shadow: var(--shadow-xs); }
@@ -308,10 +308,10 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: rgba(232,168,0,0.30); }
 .pricing-card.featured { border: 2px solid var(--accent); background: linear-gradient(160deg, #fffdf5 0%, #ffffff 100%); box-shadow: var(--shadow-glow), var(--shadow-md); }
 .pricing-card.featured::before { background: var(--grad-accent); }
-.pricing-card-badge { position: absolute; top: -12px; right: 20px; background: var(--grad-accent); color: var(--primary-dk); font-size: 0.7rem; font-weight: 800; padding: 0.3rem 0.9rem; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.06em; font-family: "Outfit", sans-serif; }
+.pricing-card-badge { position: absolute; top: -12px; right: 20px; background: var(--grad-accent); color: var(--primary-dk); font-size: 0.7rem; font-weight: 800; padding: 0.3rem 0.9rem; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.06em; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; }
 .pricing-route-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
 .pricing-route-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.1rem; }
-.pricing-amount { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 900; color: var(--primary); margin-bottom: 0.25rem; }
+.pricing-amount { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 2rem; font-weight: 900; color: var(--primary); margin-bottom: 0.25rem; }
 .pricing-amount span { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
 .pricing-usd { font-size: 0.85rem; font-weight: 700; color: var(--accent-dk); margin-bottom: 1.25rem; }
 .pricing-features-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
@@ -319,7 +319,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 .pricing-features-list li i { color: #1a8a1a; font-size: 0.82rem; }
 .rate-table-wrapper { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow-x: auto; margin-top: 2.5rem; }
 .rate-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-.rate-table th { background: var(--grad-primary); color: var(--white); font-family: "Outfit", sans-serif; font-weight: 700; padding: 1.1rem 1.5rem; }
+.rate-table th { background: var(--grad-primary); color: var(--white); font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 700; padding: 1.1rem 1.5rem; }
 .rate-table td { padding: 0.95rem 1.5rem; border-bottom: 1px solid var(--border); color: var(--text); }
 .rate-table tr:last-child td { border-bottom: none; }
 .rate-table tr:nth-child(even) { background: var(--bg); }
@@ -328,13 +328,13 @@ p  { color: var(--text-muted); line-height: 1.7; }
 /* FOOTER */
 .footer { background: var(--grad-dark); color: rgba(255,255,255,0.72); padding-top: 70px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
-.footer-brand .logo { font-family: "Outfit", sans-serif; font-weight: 900; font-size: 1.5rem; color: var(--white); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+.footer-brand .logo { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 900; font-size: 1.5rem; color: var(--white); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
 .footer-brand .logo span { color: var(--accent-lt); }
 .footer-brand p { font-size: 0.88rem; line-height: 1.75; margin-bottom: 1.4rem; }
 .footer-social { display: flex; gap: 0.6rem; }
 .social-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.75); text-decoration: none; font-size: 1rem; transition: var(--transition); border: 1px solid rgba(255,255,255,0.08); }
 .social-btn:hover { background: var(--accent); color: var(--primary-dk); transform: translateY(-3px); }
-.footer-col h5, .footer-heading { font-family: "Outfit", sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--white); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.footer-col h5, .footer-heading { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--white); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .accordion-icon { display: none; }
 .footer-col ul li { margin-bottom: 0.6rem; }
 .footer-col ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.60); transition: var(--transition); }
@@ -344,7 +344,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 
 /* FLOATING PILL BUTTONS */
 .floating-actions-wrap { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
-.floating-btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0 1.4rem; height: 52px; border-radius: var(--radius-pill); color: white; font-size: 0.85rem; font-weight: 700; font-family: "Outfit", sans-serif; text-decoration: none; transition: var(--transition); white-space: nowrap; }
+.floating-btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0 1.4rem; height: 52px; border-radius: var(--radius-pill); color: white; font-size: 0.85rem; font-weight: 700; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; text-decoration: none; transition: var(--transition); white-space: nowrap; }
 .floating-btn i { font-size: 1.2rem; }
 .floating-btn .tooltip { display: none; }
 .floating-btn-call { background: var(--grad-primary); box-shadow: 0 6px 24px rgba(15,41,82,0.50); animation: pulse-call 3s infinite; }
@@ -371,7 +371,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 
 /* TRIP TOGGLE & NORTHERN PROVINCE BOOKING STYLES */
 .trip-type-wrapper { display: flex; gap: 0.4rem; background: #e2e8f0; padding: 4px; border-radius: var(--radius-pill); margin-bottom: 1.5rem; }
-.trip-type-btn { flex: 1; text-align: center; padding: 0.65rem 1rem; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.88rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); border: none; background: transparent; font-family: "Outfit", sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+.trip-type-btn { flex: 1; text-align: center; padding: 0.65rem 1rem; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.88rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); border: none; background: transparent; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
 .trip-type-btn.active { background: var(--primary); color: var(--white); box-shadow: var(--shadow-sm); }
 .trip-type-btn:hover:not(.active) { color: var(--primary); }
 
@@ -388,7 +388,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
 /* FARE TABLE */
 .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm); background: var(--white); }
 .fare-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-.fare-table th { background: var(--primary); color: var(--white); padding: 1rem 1.25rem; font-weight: 700; font-family: "Outfit", sans-serif; font-size: 0.88rem; letter-spacing: 0.03em; }
+.fare-table th { background: var(--primary); color: var(--white); padding: 1rem 1.25rem; font-weight: 700; font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 0.88rem; letter-spacing: 0.03em; }
 .fare-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--text); }
 .fare-table tr:last-child td { border-bottom: none; }
 .fare-table tr:nth-child(even) { background: rgba(248,250,252,0.7); }
@@ -403,11 +403,11 @@ p  { color: var(--text-muted); line-height: 1.7; }
 /* BASE FORM & BOOKING STYLES */
 .form-group { margin-bottom: 0; display: flex; flex-direction: column; }
 .form-group label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.45rem; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; min-height: 48px; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--white); font-family: "Inter", sans-serif; font-size: 0.92rem; color: var(--text); transition: var(--transition); outline: none; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; min-height: 48px; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--white); font-family: "Inter", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-size: 0.92rem; color: var(--text); transition: var(--transition); outline: none; }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,168,0,0.20); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
 .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.form-section-title { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--primary); margin-bottom: 0.85rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.4rem; }
+.form-section-title { font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--primary); margin-bottom: 0.85rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.4rem; }
 .booking-page-form { background: var(--white); border-radius: var(--radius-lg); padding: 2.25rem 2rem; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
 .booking-success { display: none; text-align: center; padding: 2.5rem 1.5rem; }
 .booking-success .success-icon { width: 64px; height: 64px; background: #25d366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.25rem; box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
@@ -471,7 +471,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   border: none;
   cursor: pointer;
   transition: var(--transition);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -511,7 +511,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   transition: var(--transition);
   border: none;
   background: transparent;
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -640,7 +640,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--primary);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
   display: block;
 }
 
@@ -1396,7 +1396,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   font-size: 0.85rem;
   cursor: pointer;
   transition: var(--transition);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
 }
 .province-tab-btn.active, .province-tab-btn:hover {
   background: var(--primary);
@@ -1492,7 +1492,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   font-size: 0.88rem;
   border: 1px solid var(--accent);
   transition: var(--transition);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
 }
 .district-card:hover .district-btn-explore {
   background: var(--grad-accent);
@@ -1740,4 +1740,100 @@ p  { color: var(--text-muted); line-height: 1.7; }
   html { scroll-padding-bottom: 80px; }
   .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .contact-info-text { min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* LANGUAGES */
+.lang-switch { display: flex; align-items: center; gap: 2px; }
+.lang-switch a { font-weight: 600; white-space: nowrap; border-radius: var(--radius-sm); }
+.nav-inner .lang-switch-desktop { margin-left: auto; }
+.lang-switch-desktop a { padding: 0.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.75); }
+.lang-switch-desktop a:hover, .lang-switch-desktop a.active { color: var(--accent-lt); }
+.mobile-menu .lang-switch { gap: 8px; margin-bottom: 0.5rem; }
+.mobile-menu .lang-switch a { flex: 1; justify-content: center; min-height: 44px; padding: 0.5rem; border: 1px solid var(--border); font-size: 0.9rem; }
+.mobile-menu .lang-switch a.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
+.nav-language { display: none; width: 44px; height: 44px; margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.85); font-size: 1.15rem; cursor: pointer; }
+.nav-links a { white-space: nowrap; padding-inline: 0.8rem; }
+.navbar:is(:lang(ta), :lang(si)) .nav-inner { max-width: 1480px; }
+.navbar:is(:lang(ta), :lang(si)) .nav-links a { padding-inline: 0.45rem; font-size: 0.78rem; }
+
+/* Tamil and Sinhala words are longer and taller than English ones */
+:lang(ta) .btn, :lang(si) .btn { white-space: normal; text-align: center; justify-content: center; line-height: 1.4; }
+main > :lang(ta), main > :lang(si) { overflow-wrap: anywhere; }
+:lang(ta) h1, :lang(ta) h2, :lang(ta) h3, :lang(ta) h4, :lang(ta) h5,
+:lang(si) h1, :lang(si) h2, :lang(si) h3, :lang(si) h4, :lang(si) h5 { line-height: 1.4; letter-spacing: 0; overflow-wrap: break-word; }
+
+:lang(ta) .section-label, :lang(si) .section-label { letter-spacing: 0; }
+:lang(ta) .hero-content h1 span, :lang(si) .hero-content h1 span { white-space: normal; }
+:lang(ta) .airport-route-links .btn, :lang(si) .airport-route-links .btn { flex-basis: 100%; }
+
+/* The full menu needs a wide screen; smaller ones use the menu button */
+@media (max-width: 1240px) {
+  .nav-links, .nav-cta, .nav-inner .lang-switch-desktop { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-language { display: block; }
+}
+@media (max-width: 1480px) {
+  .navbar:is(:lang(ta), :lang(si)) :is(.nav-links, .nav-cta, .lang-switch-desktop) { display: none; }
+  .navbar:is(:lang(ta), :lang(si)) .nav-hamburger { display: flex; }
+  .navbar:is(:lang(ta), :lang(si)) .nav-language { display: block; }
+}
+
+/* FORMS: confirmation and privacy note */
+.request-received { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem; padding: 0.9rem 1rem; border: 1px solid #10b981; border-radius: var(--radius-sm); background: #ecfdf5; color: #065f46; font-size: 0.9rem; }
+.form-privacy-note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+/* AIRPORT TRANSFERS */
+.pricing-more-link { display: block; margin-top: 0.5rem; padding: 0.7rem; text-align: center; font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+.airport-routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.airport-route { display: flex; flex-direction: column; padding: 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); scroll-margin-top: 100px; }
+.airport-route h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.6rem; }
+.airport-route-facts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+.airport-route-facts i { color: var(--accent-dk); margin-right: 0.25rem; }
+.airport-route-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.airport-route-links .btn { flex: 1; justify-content: center; padding: 0.7rem 0.5rem; font-size: 0.85rem; min-height: 44px; white-space: normal; text-align: center; }
+.airport-note { margin-top: 1.5rem; text-align: center; font-size: 0.88rem; color: var(--text-muted); }
+.airport-step-icon { font-size: 1.6rem; color: var(--accent-dk); margin-bottom: 0.75rem; }
+
+/* GALLERY */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.gallery-grid figure { margin: 0; }
+.gallery-grid button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: none; border-radius: var(--radius-md); overflow: hidden; background: var(--bg2); cursor: zoom-in; }
+.gallery-grid img { object-fit: cover; transition: transform 0.4s ease; }
+.gallery-grid button:hover img { transform: scale(1.04); }
+.gallery-grid figcaption { padding: 0.5rem 0.25rem 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.gallery-dialog { margin: auto; max-width: min(96vw, 1100px); max-height: 96dvh; padding: 0; border: none; border-radius: var(--radius-md); background: #0b1526; color: var(--white); overflow: hidden; }
+.gallery-dialog::backdrop { background: rgba(6,15,30,0.85); }
+.gallery-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(96dvh - 130px); margin-inline: auto; }
+.gallery-dialog p { padding: 0.75rem 1rem 0; color: var(--white); text-align: center; overflow-wrap: anywhere; }
+.gallery-dialog-buttons { display: flex; justify-content: center; gap: 0.75rem; padding: 0.75rem; }
+.gallery-dialog-buttons button { min-width: 52px; min-height: 44px; padding: 0 1rem; border: 1px solid rgba(255,255,255,0.35); border-radius: var(--radius-sm); background: none; color: var(--white); font-size: 1rem; cursor: pointer; }
+
+/* GALLERY EDITOR (only for Sparrow Travels) */
+.gallery-manager { padding-bottom: 140px; padding-top: calc(var(--topbar-h) + var(--nav-h) + 2.5rem); min-height: 80vh; }
+.gallery-manager h1 { margin-bottom: 1rem; font-size: 1.8rem; }
+.gallery-manager .container { max-width: 760px; }
+.gallery-manager input { font-size: 16px; }
+.gallery-sign-in { max-width: 360px; }
+.gallery-problem { color: #b91c1c; }
+.gallery-add { margin-block: 1rem; cursor: pointer; }
+.gallery-add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.gallery-add:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.gallery-add.disabled, .gallery-manager .btn:disabled { opacity: 0.5; cursor: default; }
+.gallery-items { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 1rem; }
+.gallery-item { display: flex; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.gallery-item > img { width: 160px; height: 160px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-sm); }
+.gallery-item-fields { flex: 1; min-width: 0; }
+.gallery-item summary { min-height: 40px; padding-block: 0.5rem; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); }
+.gallery-item-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.gallery-item-buttons button, .gallery-undo { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); color: var(--text); font-size: 0.85rem; cursor: pointer; }
+.gallery-item-buttons button:disabled { opacity: 0.4; cursor: default; }
+.gallery-item-buttons .danger { color: #b91c1c; }
+.gallery-save-bar { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 890; max-width: 720px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); box-shadow: 0 -4px 16px rgba(6,15,30,0.10); font-size: 0.9rem; }
+.gallery-undo { margin-left: 0.5rem; }
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .gallery-item { flex-direction: column; }
+  .gallery-item > img { width: 100%; height: auto; max-height: 260px; object-fit: contain; background: var(--bg2); }
+  .gallery-save-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }

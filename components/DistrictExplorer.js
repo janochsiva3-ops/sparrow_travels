@@ -1,7 +1,9 @@
 'use client';
 
+import { useT } from '@/lib/i18n/client';
+import districts from '@/lib/i18n/districts';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 
 export const SRI_LANKA_DISTRICTS = [
   {
@@ -358,6 +360,7 @@ export const SRI_LANKA_DISTRICTS = [
 ];
 
 export default function DistrictExplorer() {
+  const { t } = useT(districts);
   const [currentProvince, setCurrentProvince] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModalDistrict, setActiveModalDistrict] = useState(null);
@@ -382,6 +385,7 @@ export default function DistrictExplorer() {
     const matchQuery =
       !q ||
       d.name.toLowerCase().includes(q) ||
+      [d.name, d.province, d.tagline, ...d.highlights].some((text) => t(text).toLowerCase().includes(q)) ||
       d.province.toLowerCase().includes(q) ||
       d.tagline.toLowerCase().includes(q) ||
       d.highlights.some((h) => h.toLowerCase().includes(q)) ||
@@ -396,11 +400,11 @@ export default function DistrictExplorer() {
     <section className="section section-alt" id="district-explorer">
       <div className="container">
         <div className="text-center mb-4">
-          <p className="section-label">Island-Wide Travel Guide</p>
-          <h2 className="section-title">Explore Sri Lanka by District (25 Districts)</h2>
+          <p className="section-label">{t("Island-Wide Travel Guide")}</p>
+          <h2 className="section-title">{t("Explore Sri Lanka by District (25 Districts)")}</h2>
           <div className="divider"></div>
           <p className="section-sub">
-            Select any district to discover its most visited attractions, famous landmarks, and what makes it special.
+            {t("Select any district to discover its most visited attractions, famous landmarks, and what makes it special.")}
           </p>
         </div>
 
@@ -412,7 +416,7 @@ export default function DistrictExplorer() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search district name or famous place (e.g. Jaffna, Kandy, Sigiriya, Mirissa, Ella)..."
+              placeholder={t("Search district name or famous place (e.g. Jaffna, Kandy, Sigiriya, Mirissa, Ella)...")}
             />
           </div>
 
@@ -424,7 +428,7 @@ export default function DistrictExplorer() {
                 className={`province-tab-btn ${currentProvince === prov ? 'active' : ''}`}
                 onClick={() => setCurrentProvince(prov)}
               >
-                {prov === 'all' ? 'All (25)' : prov}
+                {prov === 'all' ? t('All ({n})', { n: SRI_LANKA_DISTRICTS.length }) : t(prov)}
               </button>
             ))}
           </div>
@@ -444,9 +448,9 @@ export default function DistrictExplorer() {
               }}
             >
               <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>🔍</div>
-              <h4 style={{ color: 'var(--primary)' }}>No Districts Found</h4>
+              <h4 style={{ color: 'var(--primary)' }}>{t("No Districts Found")}</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                Try searching for a different district name like &quot;Jaffna&quot;, &quot;Kandy&quot;, or &quot;Sigiriya&quot;.
+                {t("Try searching for a different district name like \"Jaffna\", \"Kandy\", or \"Sigiriya\".")}
               </p>
             </div>
           ) : (
@@ -459,20 +463,20 @@ export default function DistrictExplorer() {
               >
                 <div>
                   <div className="district-card-header">
-                    <h3 className="district-name">📍 {d.name}</h3>
-                    <span className="province-badge">{d.province}</span>
+                    <h3 className="district-name">📍 {t(d.name)}</h3>
+                    <span className="province-badge">{t(d.province)}</span>
                   </div>
-                  <p className="district-tagline">{d.tagline}</p>
+                  <p className="district-tagline">{t(d.tagline)}</p>
                   <div className="district-places-teaser">
                     {d.highlights.map((h, i) => (
                       <span key={i} className="place-tag">
-                        ✨ {h}
+                        ✨ {t(h)}
                       </span>
                     ))}
                   </div>
                 </div>
                 <button type="button" className="district-btn-explore">
-                  <i className="fa-solid fa-compass"></i> Explore {d.places.length} Visited Places &rarr;
+                  <i className="fa-solid fa-compass"></i>{' '}{t('Explore {n} Visited Places →', { n: d.places.length })}
                 </button>
               </div>
             ))
@@ -481,7 +485,7 @@ export default function DistrictExplorer() {
 
         {isCollapsed && (
           <button type="button" className="btn btn-outline btn-full district-show-all" onClick={() => setShowAllOnPhone(true)}>
-            Show All {SRI_LANKA_DISTRICTS.length} Districts
+            {t('Show All {n} Districts', { n: SRI_LANKA_DISTRICTS.length })}
           </button>
         )}
       </div>
@@ -494,31 +498,31 @@ export default function DistrictExplorer() {
               type="button"
               className="district-modal-close"
               onClick={() => setActiveModalDistrict(null)}
-              aria-label="Close modal"
+              aria-label={t("Close modal")}
             >
               &times;
             </button>
 
             <div className="district-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
-                <h3>📍 {activeModalDistrict.name} District</h3>
+                <h3>📍 {t('{name} District', { name: t(activeModalDistrict.name) })}</h3>
                 <span className="province-badge" style={{ background: 'var(--accent)', color: 'var(--primary-dk)', fontSize: '0.75rem' }}>
-                  {activeModalDistrict.province} Province
+                  {t('{name} Province', { name: t(activeModalDistrict.province) })}
                 </span>
               </div>
-              <p>{activeModalDistrict.tagline}</p>
+              <p>{t(activeModalDistrict.tagline)}</p>
             </div>
 
             <div className="district-modal-body">
               <div className="district-overview-box">
                 <p style={{ margin: 0, fontWeight: 600, color: 'var(--primary)', marginBottom: '0.35rem' }}>
-                  🌟 Why {activeModalDistrict.name} is Famous:
+                  {t('🌟 Why {name} is Famous:', { name: t(activeModalDistrict.name) })}
                 </p>
                 <p style={{ margin: 0 }}>{activeModalDistrict.overview}</p>
               </div>
 
               <h4 className="places-section-title">
-                <i className="fa-solid fa-map-pin" style={{ color: 'var(--accent)' }}></i> Most Visited Places & Famous Attractions
+                <i className="fa-solid fa-map-pin" style={{ color: 'var(--accent)' }}></i>{' '}{t("Most Visited Places & Famous Attractions")}
               </h4>
 
               <div className="district-places-grid">
@@ -540,7 +544,7 @@ export default function DistrictExplorer() {
                 className="btn btn-accent btn-full btn-lg"
                 onClick={() => setActiveModalDistrict(null)}
               >
-                <i className="fa-solid fa-van-shuttle"></i> &nbsp;BOOK TRIP TO THIS DISTRICT
+                <i className="fa-solid fa-van-shuttle"></i>{' '}{t("BOOK TRIP TO THIS DISTRICT")}
               </Link>
             </div>
           </div>

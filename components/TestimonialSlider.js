@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from '@/lib/i18n/client';
 import { useState, useEffect } from 'react';
 
 const TESTIMONIALS = [
@@ -30,6 +31,7 @@ const TESTIMONIALS = [
 ];
 
 export default function TestimonialSlider() {
+  const { t } = useT();
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -45,17 +47,17 @@ export default function TestimonialSlider() {
         className="testimonial-track"
         style={{ transform: `translateX(-${current * 100}%)`, transition: 'transform 0.5s ease-in-out' }}
       >
-        {TESTIMONIALS.map((t, idx) => (
+        {TESTIMONIALS.map((review, idx) => (
           <div className="testimonial-card" key={idx}>
-            <div className="testimonial-stars">{t.stars}</div>
-            <p className="testimonial-text">{t.text}</p>
+            <div className="testimonial-stars">{review.stars}</div>
+            <p className="testimonial-text">{review.text}</p>
             <div className="testimonial-author">
-              <div className="testimonial-avatar" style={{ background: t.avatarBg, color: '#fff' }}>
-                {t.avatar}
+              <div className="testimonial-avatar" style={{ background: review.avatarBg, color: '#fff' }}>
+                {review.avatar}
               </div>
               <div className="testimonial-author-info">
-                <p className="name">{t.name}</p>
-                <p className="role">{t.role}</p>
+                <p className="name">{review.name}</p>
+                <p className="role">{review.role}</p>
               </div>
             </div>
           </div>
@@ -66,7 +68,7 @@ export default function TestimonialSlider() {
           <button
             key={idx}
             className={`dot ${current === idx ? 'active' : ''}`}
-            aria-label={`Slide ${idx + 1}`}
+            aria-label={t('Slide {n}', { n: idx + 1 })}
             onClick={() => setCurrent(idx)}
           />
         ))}
