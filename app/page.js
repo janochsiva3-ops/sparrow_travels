@@ -239,7 +239,7 @@ export default function HomePage() {
               <div className="vehicle-card">
                 <div className="vehicle-img-wrap">
                   <Image
-                    src="/images/vehicle_kdh.png"
+                    src="/images/toyota-kdh-van.jpg"
                     alt="Toyota KDH Van"
                     width={500}
                     height={300}
